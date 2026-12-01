@@ -217,14 +217,7 @@ section h2 {
   font-size: 1.1rem;
 }
 
-.speaker-affiliation {
-  grid-column: 1;
-  color: var(--accent);
-  font-size: 0.85rem;
-  margin: 0 0 12px;
-}
-
-.speaker-card p:not(.speaker-affiliation) {
+.speaker-card p {
   grid-column: 2;
   grid-row: 1 / span 2;
   margin: 0;
@@ -237,7 +230,11 @@ section h2 {
     display: block;
   }
 
-  .speaker-card p:not(.speaker-affiliation) {
+  .speaker-card h3 {
+    margin-bottom: 12px;
+  }
+
+  .speaker-card p {
     text-align: left;
   }
 }
