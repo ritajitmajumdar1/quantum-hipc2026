@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//HiPC 2026 Tutorial//quantum-hipc2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hipc2026-quantum-tutorial@ritajitmajumdar1.github.io
+DTSTAMP:20261202T000000Z
+DTSTART:20261216T033000Z
+DTEND:20261216T073000Z
+SUMMARY:HiPC 2026 Tutorial: Hybrid Quantum–Classical and Quantum-Centric 
+ Supercomputing Workflows
+DESCRIPTION:Hybrid Quantum–Classical and Quantum-Centric Supercomputing W
+ orkflows for Combinatorial Optimization and Quantum Simulation.\nRitajit M
+ ajumdar\, Nick Brønn\, Shesha Raghunathan\, Aaryav Mishra (IBM Quantum).\
+ n33rd IEEE International Conference on High Performance Computing (HiPC 20
+ 26).\nAgenda and materials: https://ritajitmajumdar1.github.io/quantum-hip
+ c2026/
+LOCATION:Hotel Radisson Blu\, Outer Ring Road\, Marathahalli Junction\, Ben
+ galuru 560037\, India
+URL:https://ritajitmajumdar1.github.io/quantum-hipc2026/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
