@@ -1,0 +1,40 @@
+diff --git a/src/main.cpp b/src/main.cpp
+index b34bdd6..0cde21e 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -211,7 +211,7 @@ int main(int argc, char *argv[])
+         uint64_t samples_per_batch = sqd_data.samples_per_batch;
+ 
+         // Read initial parameters (norb, nelec, params for lucj) from JSON.
+-        const std::string input_file_path = "../data/parameters_fe4s4.json";
++        const std::string input_file_path = "../data/parameters_methane.json";
+         double tol = 1e-8;
+         uint64_t norb;
+         size_t n_reps = 1;
+@@ -361,7 +361,7 @@ int main(int argc, char *argv[])
+             // Load prior alpha/beta occupancies used as the initial distribution for
+             // recovery.
+             initial_occupancies =
+-                load_initial_occupancies("../data/initial_occupancies_fe4s4.json");
++                load_initial_occupancies("../data/initial_occupancies_methane.json");
+         } catch (const std::invalid_argument &e) {
+             std::cerr << "Error loading initial occupancies: " << e.what() << std::endl;
+             return 1;
+diff --git a/src/sbd_helper.hpp b/src/sbd_helper.hpp
+index 834371e..06909b2 100644
+--- a/src/sbd_helper.hpp
++++ b/src/sbd_helper.hpp
+@@ -91,11 +91,11 @@ SBD generate_sbd_data(int argc, char *argv[])
+             i++;
+         }
+         if (std::string(argv[i]) == "--energy_target") {
+-            sbd.init = std::atoi(argv[i + 1]);
++            sbd.energy_target = std::atof(argv[i + 1]);
+             i++;
+         }
+         if (std::string(argv[i]) == "--energy_variance") {
+-            sbd.init = std::atoi(argv[i + 1]);
++            sbd.energy_variance = std::atof(argv[i + 1]);
+             i++;
+         }
+     }
