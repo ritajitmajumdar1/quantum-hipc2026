@@ -282,6 +282,51 @@ section h2 {
   border-bottom: none;
 }
 
+.setup-steps {
+  margin: 16px 0;
+  padding-left: 24px;
+}
+
+.setup-steps li {
+  padding: 6px 0;
+}
+
+#setup a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+#setup a:hover {
+  text-decoration: underline;
+}
+
+#setup pre {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin: 8px 0;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+#setup code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+#setup p code {
+  background: var(--card);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+
+.setup-note {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 24px 0 40px;

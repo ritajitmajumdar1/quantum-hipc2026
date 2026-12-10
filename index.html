@@ -53,6 +53,7 @@
       <a href="#overview">Overview</a>
       <a href="#agenda">Agenda</a>
       <a href="#speakers">Speakers</a>
+      <a href="#setup">Setup</a>
       <a href="#resources">Resources</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -188,6 +189,52 @@
         </p>
       </div>
     </div>
+  </section>
+
+  <section id="setup">
+    <h2>Before the tutorial</h2>
+    <p>
+      To follow the hands-on sessions on real IBM quantum computers, please set this up before
+      16 December. We recommend <strong>qBraid</strong>, which runs Jupyter in your browser, so
+      there is nothing to install on your laptop.
+    </p>
+    <ol class="setup-steps">
+      <li>
+        <strong>Create a free IBM Quantum account</strong> at
+        <a href="https://quantum.cloud.ibm.com" target="_blank" rel="noopener">quantum.cloud.ibm.com</a>.
+      </li>
+      <li>
+        <strong>Create a free qBraid account</strong> at
+        <a href="https://account.qbraid.com" target="_blank" rel="noopener">account.qbraid.com</a>,
+        then launch <strong>qBraid Lab</strong>.
+      </li>
+      <li>
+        <strong>Get the notebooks.</strong> In qBraid Lab, open a terminal and run:
+        <pre><code>git clone https://github.com/ritajitmajumdar1/quantum-hipc2026</code></pre>
+        Each notebook needs the data and helper files next to it, so clone the whole repository
+        rather than downloading a single notebook.
+      </li>
+      <li>
+        <strong>Install the packages.</strong> Open a notebook and run this in a cell, then restart
+        the kernel:
+        <pre><code>%pip install "qiskit&gt;=2.2" qiskit-ibm-runtime qiskit-addon-sqd ffsim pyscf \
+    networkx numpy scipy matplotlib joblib \
+    git+https://github.com/qiskit-community/qaoa_training_pipeline.git</code></pre>
+        This covers both notebooks. Python 3.11 or later is required.
+      </li>
+      <li>
+        <strong>Connect to IBM Quantum (once).</strong> Copy your API key and instance CRN from the
+        IBM Quantum dashboard, and run:
+        <pre><code>from qiskit_ibm_runtime import QiskitRuntimeService
+QiskitRuntimeService.save_account(token="&lt;your API key&gt;", instance="&lt;your instance CRN&gt;",
+                                  set_as_default=True)</code></pre>
+      </li>
+    </ol>
+    <p class="setup-note">
+      Prefer your own laptop? Clone the repository and run the same install command (with
+      <code>pip</code> in place of <code>%pip</code>) in a Python 3.11+ environment.
+      <code>pyscf</code> does not install on Windows, so Windows users should use qBraid.
+    </p>
   </section>
 
   <section id="resources">
