@@ -1,11 +1,13 @@
 """Plumbing for the HiPC hands-on notebook.
 
-The ideas (MinLA, surrogates, recovery) are written out in the notebook itself.
-This file only hides set-up code: building QAOA circuits and configuring the
-compiler.
+The ideas (surrogates, the band search, recovery) are written out in the notebook
+itself. This file hides set-up code (building QAOA circuits, configuring the
+compiler) and the MinLA heuristic, which the notebook uses as a black box.
 """
 
 from __future__ import annotations
+
+import math
 
 import numpy as np
 import networkx as nx
@@ -26,6 +28,43 @@ from qopt_best_practices.transpilation import (
     SynthesizeAndSimplifyCostLayer,
     UnrollBoxes,
 )
+
+
+# ----------------------------------------------------------------------------------
+# MinLA ordering (used as a black box in the notebook)
+# ----------------------------------------------------------------------------------
+def minla_order(graph: nx.Graph, edges: np.ndarray, moves_per_vertex: int = 1000, seed: int = 0) -> np.ndarray:
+    """Heuristic MinLA: spectral start, then simulated annealing on pairwise swaps.
+
+    Returns the vertex order (order[i] = vertex at place i). moves_per_vertex=0 gives
+    the spectral start alone.
+    """
+    n = graph.number_of_nodes()
+    adj = nx.to_numpy_array(graph, nodelist=range(n), weight=None)
+    fiedler = np.linalg.eigh(np.diag(adj.sum(axis=1)) - adj)[1][:, 1]
+    pos = np.empty(n, dtype=int)
+    pos[np.argsort(fiedler)] = np.arange(n)       # pos[v] = place of vertex v
+    nbrs = [np.flatnonzero(adj[v]) for v in range(n)]
+
+    def swap_change(u, v):          # change in total distance if u and v swap places
+        nu, nv = nbrs[u][nbrs[u] != v], nbrs[v][nbrs[v] != u]
+        return (np.abs(pos[v] - pos[nu]).sum() - np.abs(pos[u] - pos[nu]).sum()
+                + np.abs(pos[u] - pos[nv]).sum() - np.abs(pos[v] - pos[nv]).sum())
+
+    rng = np.random.default_rng(seed)
+    total = int(np.abs(pos[edges[:, 0]] - pos[edges[:, 1]]).sum())
+    best_total, best_pos = total, pos.copy()
+    moves, start_temperature = moves_per_vertex * n, total / len(edges)
+    for step in range(moves):
+        u, v = rng.choice(n, size=2, replace=False)
+        change = swap_change(u, v)
+        temperature = start_temperature * 1e-3 ** (step / moves)
+        if change <= 0 or rng.random() < math.exp(-change / temperature):
+            pos[u], pos[v] = pos[v], pos[u]
+            total += change
+            if total < best_total:
+                best_total, best_pos = total, pos.copy()
+    return np.argsort(best_pos)
 
 
 # ----------------------------------------------------------------------------------
