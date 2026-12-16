@@ -1,0 +1,13 @@
+# SQD on a quantum-centric supercomputer: HiPC 2026 tutorial
+# Python 3.11 or newer (tested with 3.12). Linux or macOS; on Windows use WSL (pyscf and ffsim do not support native Windows).
+# Install:  pip install -r requirements.txt
+qiskit==2.5.2
+qiskit-ibm-runtime==0.49.0
+ffsim==0.0.86
+qiskit-addon-sqd==0.12.1
+pyscf==2.15.0
+numpy==2.3.0
+scipy==1.16.0
+matplotlib==3.10.3
+pylatexenc==2.10      # needed for the circuit drawings
+jupyterlab            # or any Jupyter front end
